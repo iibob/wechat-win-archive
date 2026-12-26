@@ -20,11 +20,9 @@ json_path = r"E:\WeChat\version.json"
 ```
 
 ### 微信安装包发布.py
-  - `token_path`：存放经过 Base64 编码的 GitHub 访问令牌的文件
-
-```
-token_path = rf"{directory}\token.txt"
-```
+- `directory` 默认为 `E:\WeChat`，应与下载脚本的保存目录一致。将经过 Base64 编码的 GitHub 访问令牌保存在该目录的 `token.txt` 中。
+- 脚本读取 `version.json` 的最后一条记录，校验本地 EXE 后创建草稿。只有 GitHub 返回的文件名、上传状态、大小和 SHA256 均通过校验，才会公开发布。
+- 遇到上传超时、连接错误或部分服务端错误，脚本最多尝试上传 3 次。若仍未成功，请保持该版本为最后一条记录并重新运行。脚本会复用匹配的草稿和已上传的文件。已公开的版本不会被修改。
 
 # 备注
 - 客户端更新迭代过程中，安装包文件调整过版本号文件夹的位置：
